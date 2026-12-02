@@ -1,22 +1,47 @@
 # Contract Compliance Reviewer
 
-**An eval-first, citation-only contract review system, built as a full customer engagement for a fictional mid-size law firm.**
+Cite the clause, or say **not found**. A named reviewer still has to sign off.
 
-A lawyer uploads a messy contract. The system answers fifteen questions a partner would ask
-("Which law governs this?", "Can they walk away without cause?", "Is liability capped?")
-and for every answer it either points at the exact text in the document or says
-**"not found"**. Nothing gets marked final without a human reviewer signing off.
+A lawyer uploads a contract. The system answers the questions a partner actually asks
+("Which law governs this?", "Can they walk away without cause?", "Is liability capped?").
+Every finding is either a character-range citation or an explicit refusal. Nothing is
+final until a person approves or rejects it.
 
-> Status: **Phase 4 of 4 - second customer live on the same code.** A healthcare
-> compliance office reviews HIPAA Business Associate Agreements with the same software the
-> law firm uses for vendor contracts: one YAML file, eight new clause definitions, zero
-> changes to the reviewer. Plus a runbook, a real post-mortem, a three-minute demo
-> script, and SSO-proxy identity for approvals. Every number below is produced by
-> `uv run ccr-eval` and committed; nothing is hand-typed.
+| | |
+|---|---|
+| **Who it is for** | A partner who will not ship a hallucinated clause |
+| **Proof** | 120 CUAD cases + 16 BAA cases. CI fails if scores drop below [`evals/gate.json`](evals/gate.json). Numbers below are written by `uv run ccr-eval`, not by hand. |
+| **Run it** | `uv sync --extra dev && uv run pytest && uv run ccr-serve` → http://127.0.0.1:8000 |
+| **Watch** | [Review queue](docs/img/review-queue.png) · [3-minute demo script](engagement/demo-script.md) |
+
+### What this is, and what it is not
+
+**This repo is** a working reviewer, an eval harness, a human queue, and a second *worked example*
+(HIPAA BAAs) on the same code via one YAML file.
+
+**This repo is not** a live law-firm or hospital deployment. **Harlow & Pryce** and **Meridian
+Health Partners** are scenario customers. HubSpot/Slack writes go through an outbox against
+adapters and fakes; Docker Compose and Helm are written and reviewed, **not yet run on a
+cluster**. The LLM extraction path is opt-in (`ANTHROPIC_API_KEY`) and is not the production
+default. Approver identity in the legal pilot is a typed name; the healthcare profile reads an
+SSO-proxy header and does not validate tokens itself.
+
+Same portfolio: [support-ops-agent](https://github.com/sssanjithrajesh/support-ops-agent) ·
+[enterprise-mcp-hub](https://github.com/sssanjithrajesh/enterprise-mcp-hub) ·
+[legacy-test-writer](https://github.com/sssanjithrajesh/legacy-test-writer) ·
+[shared-eval-and-deploy](https://github.com/sssanjithrajesh/shared-eval-and-deploy)
 
 ![Eval scorecard](docs/img/scorecard.svg)
 
-### Same code, second domain
+### Demo (click path)
+
+1. `uv run ccr-serve` and open the queue.
+2. Open a contract. Every row is **cited** or **not found**.
+3. Approve or reject as a named reviewer. The decision is stored with the finding.
+
+![Review queue for one contract](docs/img/review-queue.png)
+
+### Same code, second domain (worked examples, not live tenants)
 
 | | Harlow & Pryce LLP (legal) | Meridian Health Partners (healthcare) |
 |---|---|---|
@@ -57,14 +82,6 @@ Latency: [docs/benchmark.md](docs/benchmark.md). How to read the metrics:
 
 Full per-clause table: [docs/scorecard.md](docs/scorecard.md).
 
-### The review queue
-
-![Review queue for one contract](docs/img/review-queue.png)
-
-Every finding is either cited to a page and character range or marked "not found".
-Nothing is final until a named person approves or rejects it; the decision, name, and
-note are stored and exported with the review.
-
 ---
 
 ## Why this project exists
@@ -86,7 +103,7 @@ Concretely:
 | "Will it work for a different kind of contract?" | Second customer (HIPAA BAAs) onboarded with one YAML and zero reviewer changes |
 | "Who approved this?" | Named approver on every decision; in production the name comes from your SSO proxy, not a text box |
 
-## Architecture (target state)
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -295,3 +312,11 @@ Contract texts and clause annotations come from the
 [Contract Understanding Atticus Dataset (CUAD)](https://github.com/TheAtticusProject/cuad),
 Hendrycks et al., 2021, licensed CC-BY 4.0. See [ATTRIBUTION.md](ATTRIBUTION.md).
 Code is MIT.
+
+## Portfolio
+
+This is the flagship of a small set of eval-gated tools:
+[support-ops-agent](https://github.com/sssanjithrajesh/support-ops-agent),
+[enterprise-mcp-hub](https://github.com/sssanjithrajesh/enterprise-mcp-hub),
+[legacy-test-writer](https://github.com/sssanjithrajesh/legacy-test-writer),
+[shared-eval-and-deploy](https://github.com/sssanjithrajesh/shared-eval-and-deploy).

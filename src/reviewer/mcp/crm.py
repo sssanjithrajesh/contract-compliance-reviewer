@@ -14,7 +14,8 @@ from mcp.server.mcpserver import MCPServer
 from reviewer.app import db
 from reviewer.config import Secrets, current_customer
 from reviewer.integrations import hubspot as hs
-from reviewer.integrations import outbox, salesforce as sf, sync
+from reviewer.integrations import outbox, sync
+from reviewer.integrations import salesforce as sf
 from reviewer.mcp.common import guarded
 
 

@@ -12,7 +12,8 @@ import pytest
 from reviewer.app import db, service
 from reviewer.config import load_customer
 from reviewer.integrations import hubspot as hs
-from reviewer.integrations import outbox, salesforce as sf, slack, sync
+from reviewer.integrations import outbox, slack, sync
+from reviewer.integrations import salesforce as sf
 from reviewer.integrations.http import (
     Client,
     OfflineError,

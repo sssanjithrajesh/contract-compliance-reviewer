@@ -55,7 +55,13 @@ CLAUSE_TYPES: dict[str, ClauseType] = {
                 "in no event",
                 "cap",
             ),
-            confirm=("limitation of liability", "shall not exceed", "liability cap", "aggregate liability", "in no event"),
+            confirm=(
+                "limitation of liability",
+                "shall not exceed",
+                "liability cap",
+                "aggregate liability",
+                "in no event",
+            ),
         ),
         ClauseType(
             slug="uncapped_liability",
@@ -63,7 +69,13 @@ CLAUSE_TYPES: dict[str, ClauseType] = {
             question="Are there carve-outs where liability is uncapped?",
             why_it_matters="Carve-outs (fraud, IP, confidentiality) are the real exposure.",
             keywords=("shall not apply to", "except", "gross negligence", "willful misconduct"),
-            confirm=("shall not apply", "gross negligence", "willful misconduct", "unlimited liability", "without limitation of liability"),
+            confirm=(
+                "shall not apply",
+                "gross negligence",
+                "willful misconduct",
+                "unlimited liability",
+                "without limitation of liability",
+            ),
         ),
         ClauseType(
             slug="non_compete",
@@ -152,7 +164,13 @@ CLAUSE_TYPES: dict[str, ClauseType] = {
             question="Is there a most-favored-nation pricing clause?",
             why_it_matters="Constrains pricing to every other customer.",
             keywords=("most favored", "most favoured", "no less favorable", "best price"),
-            confirm=("most favored", "most favoured", "no less favorable", "most favoured nation", "most favored nation"),
+            confirm=(
+                "most favored",
+                "most favoured",
+                "no less favorable",
+                "most favoured nation",
+                "most favored nation",
+            ),
         ),
         # --- Healthcare: HIPAA Business Associate Agreement checklist (45 CFR 164.504(e)) ---
         # `cuad_name` doubles as the display name; these are not in CUAD and are evaluated on

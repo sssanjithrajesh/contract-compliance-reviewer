@@ -178,9 +178,11 @@ def main(argv: list[str] | None = None) -> int:
                         "|---|---:|---|",
                         f"| Cases | {lat['n']} | Same 120 CUAD-backed questions every run |",
                         f"| p50 per question | {lat['p50']*1000:.0f} ms | Typical look-up |",
-                        f"| p95 per question | {lat['p95']*1000:.0f} ms | Slow tail; first contract pays for embedding |",
+                        f"| p95 per question | {lat['p95']*1000:.0f} ms "
+                        "| Slow tail; first contract pays for embedding |",
                         f"| Wall time for the set | {lat['total']:.1f} s | Includes model load |",
-                        f"| Hallucinated presence | {m.hallucinated_presence_rate:.0%} | How often we invent a missing clause |",
+                        f"| Hallucinated presence | {m.hallucinated_presence_rate:.0%} "
+                        "| How often we invent a missing clause |",
                         f"| Citation precision | {m.citation_precision:.0%} | Cited span overlaps expert evidence |",
                         "",
                         "API token cost is $0 on `retrieval-hybrid` (local embeddings). "

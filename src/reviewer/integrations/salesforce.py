@@ -53,7 +53,8 @@ class Salesforce:
         if found:
             return found
         try:
-            r = self.client.post(f"{API}/sobjects/Opportunity", json={"Name": name, "StageName": "Prospecting", "CloseDate": "2099-12-31"})
+            body = {"Name": name, "StageName": "Prospecting", "CloseDate": "2099-12-31"}
+            r = self.client.post(f"{API}/sobjects/Opportunity", json=body)
             data = r.json()
             return {"Id": data["id"], "Name": name}
         except PermanentError as exc:
